@@ -1,6 +1,22 @@
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUp } from "@phosphor-icons/react";
+import {
+  ArrowUp,
+  EnvelopeSimple,
+  FacebookLogo,
+  InstagramLogo,
+  LinkedinLogo,
+  TiktokLogo,
+} from "@phosphor-icons/react";
 import SectionLink from "./SectionLink.jsx";
+import { socialLinks } from "../data/content.js";
+
+const SOCIAL_ICONS = {
+  linkedin: LinkedinLogo,
+  tiktok: TiktokLogo,
+  instagram: InstagramLogo,
+  facebook: FacebookLogo,
+  email: EnvelopeSimple,
+};
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -23,6 +39,30 @@ export default function Footer() {
               Bachelor of Information Technology student at Texas College of Management &amp; IT in Kathmandu. Open to
               IT internships and junior roles.
             </p>
+
+            <ul className="social-list" aria-label="Social links">
+              {socialLinks.map((link) => {
+                const Icon = SOCIAL_ICONS[link.icon];
+                const external = link.href.startsWith("https://");
+                return (
+                  <li key={link.id}>
+                    <a
+                      href={link.href}
+                      className="social-link"
+                      aria-label={
+                        external
+                          ? `Bashista Rana on ${link.label} (opens in a new tab)`
+                          : `Email Bashista Rana at ${link.href.replace("mailto:", "")}`
+                      }
+                      title={external ? link.label : "Email"}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      <Icon size={18} weight="bold" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           <nav className="footer-nav" aria-label="Footer">

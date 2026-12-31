@@ -11,6 +11,16 @@ export const navLinks = [
   { id: "faq", label: "FAQ" },
 ];
 
+// Social profiles shown in the footer brand block. Replace the URLs with your
+// own profile links before publishing.
+export const socialLinks = [
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/ranabashista13", icon: "linkedin" },
+  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@ranabashista13", icon: "tiktok" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/ranabashista13", icon: "instagram" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/ranabashista13", icon: "facebook" },
+  { id: "gmail", label: "Gmail", href: "mailto:bashistarana2013@gmail.com", icon: "email" },
+];
+
 export const foundations = [
   { name: "Programming", icon: "code" },
   { name: "Web systems", icon: "browser" },

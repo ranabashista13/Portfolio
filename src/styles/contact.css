@@ -349,6 +349,38 @@ textarea.form-input {
   color: var(--color-muted);
 }
 
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-75);
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-500);
+  height: var(--space-500);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  transition:
+    background-color var(--dur-hover) var(--ease-base),
+    border-color var(--dur-hover) var(--ease-base),
+    transform var(--dur-hover) var(--ease-base);
+}
+
+.social-link:hover {
+  background-color: var(--color-surface-3);
+  border-color: var(--color-line-strong);
+  transform: translateY(-1px);
+}
+
+.social-link:active {
+  transform: translateY(1px) scale(0.98);
+}
+
 .footer-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -747,8 +779,10 @@ textarea.form-input {
   }
 
   .modal-close:hover,
+  .social-link:hover,
   .footer-top-link:active,
   .footer-link:active,
+  .social-link:active,
   .modal-close:active {
     transform: none;
   }

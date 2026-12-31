@@ -122,7 +122,7 @@ curl -s http://localhost:4000/api/health
 ├── src/
 │   ├── main.jsx                React entry, fonts, global styles, router
 │   ├── App.jsx                 Routes and scroll management
-│   ├── data/content.js         All page copy, projects, experience, FAQs, foundations, toolkit
+│   ├── data/content.js         All page copy, projects, experience, FAQs, toolkit, social links
 │   ├── hooks/
 │   │   ├── usePageMeta.js      Per route title, description, canonical, robots
 │   │   └── useTheme.js         Light and dark theme state, storage and system preference
@@ -158,6 +158,7 @@ curl -s http://localhost:4000/api/health
 ## Editing content
 
 - **Copy:** edit `src/data/content.js`. The FAQ, projects, process, foundations, toolkit and experience sections all read from this file. Experience cards cover robotics, video editing and graphic design.
+- **Social links:** the footer icons read from `socialLinks` in `src/data/content.js`. Replace the profile URLs with real handles; the Gmail icon uses the contact email.
 - **FAQ structured data:** `index.html` contains a `FAQPage` JSON-LD block. When you change a question or answer in `content.js`, update the matching entry in `index.html` so search engines see the same text as visitors. The block also carries `Person` and `WebSite` data.
 - **Page metadata:** the home page defaults live in `index.html` and in `HOME_META` inside `src/hooks/usePageMeta.js`. The legal pages and the 404 define their own titles in their page components. Keep the two home page copies in sync.
 - **Domain:** canonical URLs, Open Graph URLs, JSON-LD, `public/robots.txt`, and `public/sitemap.xml` use `https://bashistarana.dev/` as a placeholder domain. Replace it with your real domain before launch.
@@ -175,6 +176,7 @@ The interface follows one visual system defined in `src/styles/tokens.css`:
 - **Spacing and radii:** spacing comes from the 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 pixel table. Radii use Tailwind's scale. Cards and panels use full borders.
 - **Motion:** the base curve is `cubic-bezier(0.22, 1, 0.36, 1)`. Hover and color shifts take 300 ms, layout and modal movement take 500 ms, and scroll reveals take 700 ms. Only transform and opacity are animated for movement. `prefers-reduced-motion` removes movement.
 - **Navigation:** a centered translucent pill with backdrop blur on desktop, and a full height blurred panel on mobile with staggered links (60 ms steps, capped at 400 ms) and an animated two line toggle.
+- **Footer:** the brand block holds the tagline and a row of round social links for LinkedIn, TikTok, Instagram, Facebook and email. They use Phosphor icons and the same 40 px round button pattern as the theme toggle.
 - **Experience:** three equal cards for robotics, video editing and graphic design use Phosphor icons, flat surfaces, full borders and wrapping tool tags. They stack to one column below 860 px.
 - **States:** buttons and links have hover, active, and visible focus styles. The contact form has inline validation errors, a network error alert, a skeleton overlay shaped like the form while sending, and a calm success panel. The dialog and mobile menu trap focus, lock page scrolling, and return focus when closed.
 
